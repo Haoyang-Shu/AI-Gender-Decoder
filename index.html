@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味测试 - 大数据AI分析</title>
+    <style>
+        /* 基础样式与渐变背景 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* 卡片容器 */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        h1, .question-text {
+            color: #1a1a1a;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        /* ================= 🌟 强化后的进度条样式 🌟 ================= */
+        .progress-container {
+            width: 100%;
+            margin-bottom: 25px;
+        }
+        .progress-text {
+            font-size: 0.85rem;
+            color: #8e8e93;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px; /* 稍微加粗一点点 */
+            background: #e5e5ea;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 20%; /* 初始 20% */
+            background: linear-gradient(90deg, #007aff, #34c759); /* 酷炫的双色渐变进度条 */
+            border-radius: 4px;
+            transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1); /* 极其丝滑的动画曲线 */
+            box-shadow: 0 0 8px rgba(0, 122, 255, 0.5); /* 进度条发光特效 */
+        }
+
+        /* ================= 🌟 强化后的按钮与动效 🌟 ================= */
+        .btn {
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 240px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            
+            /* 核心动效：让所有属性的变化都在 0.2 秒内平滑过渡 */
+            transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+        }
+
+        /* 首页的蓝色按钮 */
+        .blue-btn {
+            background: #007aff;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+        }
+        /* 鼠标悬停：按钮微微浮起，阴影加深 */
+        .blue-btn:hover {
+            background: #0063cc;
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(0, 122, 255, 0.45);
+        }
+        /* 鼠标狂点：按钮瞬间向下凹陷，阴影缩小 */
+        .blue-btn:active {
+            transform: translateY(1px) scale(0.96);
+            box-shadow: 0 2px 6px rgba(0, 122, 255, 0.2);
+        }
+
+        /* 选项按钮（白底蓝字） */
+        .option-btn {
+            background: #ffffff;
+            color: #007aff;
+            border: 2px solid #007aff;
+            box-shadow: 0 2px 6px rgba(0, 122, 255, 0.05);
+        }
+        /* 鼠标悬停：变成满色蓝色，微微浮起 */
+        .option-btn:hover {
+            background: #007aff;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 122, 255, 0.25);
+        }
+        /* 鼠标点击：向下凹陷 */
+        .option-btn:active {
+            transform: translateY(1px) scale(0.96);
+            box-shadow: 0 2px 6px rgba(0, 122, 255, 0.1);
+        }
+
+        /* ================= 后面界面的其他样式 ================= */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007aff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .gender-highlight {
+            font-size: 2.2rem;
+            color: #ff3b30;
+            font-weight: 800;
+            display: block;
+            margin-top: 10px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="step-home">
+            <h1>🔮 免费测父母性别</h1>
+            <p style="color: #666; margin-bottom: 30px; font-size: 0.95rem;">基于多维量子算力与行为习惯深度推演</p>
+            <button class="btn blue-btn" onclick="startTest()">开始测试</button>
+        </div>
+
+        <div id="step-question" class="hidden" style="width: 100%;">
+            <div class="progress-container">
+                <div class="progress-text" id="quiz-progress">1/5</div>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            </div>
+            <div class="question-text" id="quiz-question">正在加载题目...</div>
+            <button class="btn option-btn" id="opt-1" onclick="handleChoice(1)">选项一</button>
+            <button class="btn option-btn" id="opt-2" onclick="handleChoice(2)">选项二</button>
+        </div>
+
+        <div id="step-loading" class="hidden">
+            <div class="loader"></div>
+            <div style="color: #666; font-size: 1rem;" id="loading-text">正在连接云端超算中心...</div>
+        </div>
+
+        <div id="step-result" class="hidden">
+            <div class="result" id="result-text"></div>
+        </div>
+    </div>
+
+    <script>
+        // 配置题目数据
+        const questions = [
+            { q: "你今天要测谁的性别？", o1: "父亲", o2: "母亲" },
+            { q: "你是男生还是女生？", o1: "男生", o2: "女生" },
+            { q: "你几岁？", o1: "1-50", o2: "51-100" },
+            { q: "你的右手有几根手指？", o1: "5", o2: "10" },
+            { q: "你吃晚餐了吗？", o1: "吃了", o2: "没吃" }
+        ];
+
+        let targetTarget = ''; 
+        let currentIndex = 0;  
+
+        // 开始测试
+        function startTest() {
+            document.getElementById('step-home').classList.add('hidden');
+            document.getElementById('step-question').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // 渲染题目与进度条动画
+        function renderQuestion() {
+            const currentQuiz = questions[currentIndex];
+            const total = questions.length;
+
+            // 更新文字题号
+            document.getElementById('quiz-progress').innerText = `${currentIndex + 1}/${total}`;
+            
+            // 🌟 核心优化：配合 CSS 动画曲线，实现进度条从左到右丝滑延伸
+            document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            
+            // 更新题目和按钮文本
+            document.getElementById('quiz-question').innerText = currentQuiz.q;
+            document.getElementById('opt-1').innerText = currentQuiz.o1;
+            document.getElementById('opt-2').innerText = currentQuiz.o2;
+        }
+
+        // 处理点击
+        function handleChoice(optionIndex) {
+            if (currentIndex === 0) {
+                targetTarget = (optionIndex === 1) ? '父亲' : '母亲';
+            }
+
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showLoadingAndResult();
+            }
+        }
+
+        // 假装正在高科技计算的动画
+        function showLoadingAndResult() {
+            document.getElementById('step-question').classList.add('hidden');
+            document.getElementById('step-loading').classList.remove('hidden');
+
+            const loadingTexts = ["正在建立数据模型...", "正在读取基因序列...", "正在进行逻辑冲突校验..."];
+            let textIndex = 0;
+
+            const interval = setInterval(() => {
+                if (textIndex < loadingTexts.length) {
+                    document.getElementById('loading-text').innerText = loadingTexts[textIndex];
+                    textIndex++;
+                }
+            }, 700);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                document.getElementById('step-loading').classList.add('hidden');
+                document.getElementById('step-result').classList.remove('hidden');
+                
+                let correctGender = (targetTarget === '父亲') ? '男性' : '女性';
+                document.getElementById('result-text').innerHTML = `
+                    📊 <strong>AI 深度多维推演成功！</strong><br>
+                    分析结果表明，您所测试的<strong>${targetTarget}</strong>，其真实性别为：
+                    <span class="gender-highlight">✨ ${correctGender} ✨</span>
+                `;
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>
